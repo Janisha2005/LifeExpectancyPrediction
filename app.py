@@ -75,5 +75,6 @@ if st.button("Predict Life Expectancy"):
     st.success(f"Predicted Life Expectancy: **{prediction:.2f} years**")
 
     st.caption(
-        "Warning: This prediction is based on macro-level data and should not be used for individual medical decisions."
+        "Disclaimer: This prediction is based on macro-level data and should not be used for individual medical decisions."
     )
+
