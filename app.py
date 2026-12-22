@@ -17,12 +17,12 @@ def load_model():
         st.error(f"Could not load the trained model ({type(exc).__name__}). Check the artifact and scikit-learn/joblib versions.")
         st.stop()
 
-model = load_model()
-
 st.set_page_config(
     page_title="Life Expectancy Predictor",
     layout="centered"
 )
+
+model = load_model()
 
 st.title("Life Expectancy Prediction App")
 st.markdown(
