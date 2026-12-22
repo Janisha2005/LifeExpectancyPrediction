@@ -2,13 +2,27 @@ import streamlit as st
 import joblib
 import numpy as np
 import pandas as pd
+from pathlib import Path
 
-model = joblib.load("ridge_model.pkl")
+MODEL_PATH = Path(__file__).resolve().parent / "ridge_model.pkl"
+
+@st.cache_resource
+def load_model():
+    if not MODEL_PATH.is_file():
+        st.error(f"Model artifact not found: {MODEL_PATH.name}. Add the trained model file to the project directory.")
+        st.stop()
+    try:
+        return joblib.load(MODEL_PATH)
+    except Exception as exc:
+        st.error(f"Could not load the trained model ({type(exc).__name__}). Check the artifact and scikit-learn/joblib versions.")
+        st.stop()
 
 st.set_page_config(
     page_title="Life Expectancy Predictor",
     layout="centered"
 )
+
+model = load_model()
 
 st.title("Life Expectancy Prediction App")
 st.markdown(
@@ -70,7 +84,15 @@ if st.button("Predict Life Expectancy"):
     }])
 
 
-    prediction = model.predict(input_data)[0]
+    try:
+        prediction = float(model.predict(input_data)[0])
+    except Exception as exc:
+        st.error(f"Prediction failed ({type(exc).__name__}). Verify that the model was trained with the same feature schema.")
+        st.stop()
+
+    if not np.isfinite(prediction):
+        st.error("The model returned a non-finite prediction. Check the input values and trained model.")
+        st.stop()
 
     st.success(f"Predicted Life Expectancy: **{prediction:.2f} years**")
 
