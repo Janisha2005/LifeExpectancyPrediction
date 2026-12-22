@@ -1,87 +1,53 @@
-# 🌍 Life Expectancy Prediction Web App (ML + Streamlit)
+# Life Expectancy Prediction — Machine Learning and Streamlit
 
-An end-to-end **Machine Learning application** that predicts **country-level life expectancy** using health, economic, and social indicators from the **WHO Life Expectancy dataset**.
+A country-level regression project using health, economic, and social indicators from the WHO Life Expectancy dataset. The project applies feature preprocessing and regularised regression, then exposes predictions through a Streamlit interface.
 
-This project demonstrates the **complete ML lifecycle** — data preprocessing, feature selection, regularized regression, evaluation, and deployment using **Streamlit**.
+> **Scope:** The model predicts country-level life expectancy from aggregated indicators. It does not estimate an individual's lifespan and is not a medical tool.
 
----
+## Modelling workflow
 
-## 🚀 Project Overview
+- Load and inspect the WHO Life Expectancy dataset.
+- Handle missing values.
+- Exclude country identifiers from model inputs to reduce identifier leakage.
+- Standardise numerical features and one-hot encode the country-status category.
+- Use Lasso Regression for feature selection.
+- Fit Ridge Regression for the final prediction model.
+- Apply the same preprocessing pipeline in the Streamlit application.
 
-Life expectancy is influenced by multiple macro-level factors such as mortality rates, immunization coverage, economic conditions, and education.
-
-This project:
-- Uses **Lasso Regression** for feature selection  
-- Applies **Ridge Regression** for robust and generalized prediction  
-- Deploys the trained model as an **interactive Streamlit web app**
-
-⚠️ **Note:**  
-This model predicts **country-level life expectancy**, **not individual lifespan**.
-
----
-
-## 🧠 Machine Learning Pipeline
-
-### 🔹 Dataset
-- **Source**: WHO Life Expectancy Dataset (Kaggle)
-- **Target Variable**: `Life expectancy`
-
-### 🔹 Data Preprocessing
-- Removed leakage-prone identifiers (e.g., Country)
-- Handled missing values
-- Standardized numerical features
-- One-Hot Encoded categorical features (`Status`)
-
-### 🔹 Feature Selection
-- **Lasso Regression (L1 Regularization)**  
-  → Automatically removes less important features by shrinking coefficients to zero
-
-### 🔹 Model
-- **Ridge Regression (L2 Regularization)**  
-  → Handles multicollinearity and improves generalization
-
----
-
-## 📊 Model Performance
+## Reported performance
 
 | Metric | Value |
-|------|------|
-| R² Score | **0.78** |
-| RMSE | **3.91 years** |
+|---|---:|
+| R² | 0.78 |
+| RMSE | 3.91 years |
 
-**Interpretation:**
-- Explains ~78% of the variance in life expectancy  
-- Average prediction error is ~4 years, which is realistic for public health data
+These figures are carried over from the existing project documentation. Reconfirm them against the notebook and ensure they are from a held-out test set before quoting them in applications.
 
----
+## Application
 
-## 🖥️ Streamlit Web Application
+The Streamlit interface accepts selected country-level indicators, including adult mortality, infant and under-five deaths, immunisation coverage, GDP per capita, BMI, HIV/AIDS, schooling, income composition, and country status.
 
-### Features
-- Interactive sliders and dropdowns
-- Real-time prediction
-- Uses the **same preprocessing pipeline** as training
-- Ethical disclaimer included
+## Technology
 
-### Input Parameters
-- Adult Mortality  
-- Infant Deaths  
-- Under-Five Deaths  
-- Alcohol Consumption  
-- Immunization Coverage (Polio, Hepatitis B, Diphtheria)  
-- GDP per Capita  
-- BMI  
-- HIV/AIDS  
-- Schooling  
-- Income Composition of Resources  
-- Country Status (Developed / Developing)  
-- Thinness (Age 1–19 years)
+Python, Pandas, NumPy, Scikit-learn, Streamlit, and Jupyter Notebook.
 
----
+## Run locally
 
-## ⚠️ Ethical Disclaimer
+1. Clone the repository.
+2. Install the dependencies required by the notebook and app.
+3. Ensure the trained model and preprocessing artefacts are available at the paths expected by the app.
+4. Start the application:
 
-- This application uses macro-level country data
-- It does NOT predict individual lifespan
-- It is NOT medical advice
-- Predictions are intended for educational and analytical purposes only.
+```bash
+streamlit run app.py
+```
+
+If the entry-point filename differs, use the Streamlit script included in the repository.
+
+## Limitations
+
+Country-level associations cannot be interpreted as individual-level effects. Dataset coverage, missingness, temporal differences, and the selected features affect model reliability. Predictions are educational and analytical only.
+
+## Author
+
+Janisha S · [GitHub](https://github.com/Janisha2005) · [LinkedIn](https://www.linkedin.com/in/s-janisha) · [Portfolio](https://janisha2005.github.io/Janisha-S-Portfolio/)
